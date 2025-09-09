@@ -2,46 +2,40 @@ package model;
 
 import vo.StudentVO;
 
-public interface Student {
+/**
+ * {@code Student} 인터페이스는 학생 관리 기능을 정의하는 인터페이스입니다.
+ * 총점 계산, 평균 계산, 학점 계산 등 학생 관련 기능을 제공합니다.
+ */
+public interface Student extends DBCommon {
     /**
-     * 학생의 총점을 계산.
-     * 국여, 영어, 수학, 과학 점수를 합산하여 총점을 계산.
-     * @param studentVO 총점을 계산할 학생 객체.
+     * 학생의 총점을 계산합니다.
+     * <p>
+     * 국어, 영어, 수학, 과학 점수를 합산하여 총점을 계산합니다.
+     *
+     * @param studentVO 총점을 계산할 학생 객체
      */
-    void total(StudentVO vo);
-
-    /**
-     * 학생의 평균 점수를 계산.
-     * 총점을 과목수로 나누어 평균 값을 계산.
-     * @param studentVO 평규 점수를 계산할 학생 객체.
-     */
-    void average(StudentVO vo);
-
-    /**
-     * 학생의 등급을 결정
-     * - 90 이상 : A
-     * - 80 이상 : B
-     * - 70 이상 : C
-     * - 60 이상 : D
-     * - 60 미만 : F
-     * @param StudentVO 등급을 계산할 학생 객체
-     */
-    void grade(StudentVO vo);
+    void total(StudentVO studentVO);
 
     /**
-     * 새로운 데이터를 입력하는 메서드
-     * @param StudentVo 입력할 데이터의 정보
+     * 학생의 평균 점수를 계산합니다.
+     * <p>
+     * 총점을 과목 수로 나누어 평균값을 계산합니다.
+     *
+     * @param studentVO 평균 점수를 계산할 학생 객체
      */
-    void input(StudentVO student);
+    void average(StudentVO studentVO);
 
-    void delete(StudentVO student);
-
-    void update(StudentVO student);
-
-    void totalSearch(int sortNum);
-
-    void search(String searchNum);
-
-    void sort(int sortNum);
-
+    /**
+     * 학생의 등급을 결정합니다.
+     * <p>
+     * 평균 점수에 따라 등급을 다음과 같이 지정합니다:
+     * - 90점 이상: A
+     * - 80점 이상: B
+     * - 70점 이상: C
+     * - 60점 이상: D
+     * - 60점 미만: F
+     *
+     * @param studentVO 등급을 계산할 학생 객체
+     */
+    void grade(StudentVO studentVO);
 }
