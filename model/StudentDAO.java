@@ -1,6 +1,7 @@
 package model;
 
 import util.DBUtil;
+import view.MainMenu;
 import vo.PersonVO;
 import vo.StudentVO;
 
@@ -204,8 +205,59 @@ public class StudentDAO implements Student {
      */
     @Override
     public void update(PersonVO personVO) {
+        StudentVO updateStudent = (StudentVO) personVO; // personVO 객체를 할당받는 StudentVO 의 updateStudent 객체 생성.
 
+        try {
+            // conn 변수에 DB 객체 연결
+            conn = DBUtil.getConnection();
+            // UPDATE ~ SET ~ WHERE 을 사용하여 테이블(Student) 내용 수정
+            String sql = "UPDATE Student SET name = ?, korean = ?, english = ?, math = ?, science = ? WHERE sno = ?";
+            // 매개변수화 된 sql 문을 데이터베이스로 전송하기 위해 사용
+            pstmt = conn.prepareStatement(sql);
 
+            pstmt.setString(1, updateStudent.getName());
+            pstmt.setInt(2, updateStudent.getKorean());
+            pstmt.setInt(3, updateStudent.getEnglish());
+            pstmt.setInt(4, updateStudent.getMath());
+            pstmt.setInt(5, updateStudent.getScience());
+            pstmt.setString(6, updateStudent.getSno());
+
+            int result = pstmt.executeUpdate(); // 실행
+
+            if (result > 0) {
+                System.out.println("\t" + updateStudent.getSno() + " 학생 정보가 성공적으로 수정되었습니다.");
+
+                // studentlist 에서 동일한 학번을 가진 학생을 찾습니다.
+                for (int i = 0; i < studentlist.size(); i++) {
+                    if (studentlist.get(i).getSno().equals(updateStudent.getSno())) {
+
+                        if (updateStudent.getKorean() < 0) updateStudent.setKorean(0);
+                        else if (updateStudent.getKorean() > 100) updateStudent.setKorean(100);
+                        if (updateStudent.getEnglish() < 0) updateStudent.setEnglish(0);
+                        else if (updateStudent.getEnglish() > 100) updateStudent.setEnglish(100);
+                        if (updateStudent.getMath() < 0) updateStudent.setMath(0);
+                        else if (updateStudent.getMath() > 100) updateStudent.setMath(100);
+                        if (updateStudent.getScience() < 0) updateStudent.setScience(0);
+                        else if (updateStudent.getScience() > 100) updateStudent.setScience(100);
+
+                        // 합계, 평균, 등급을 재계산합니다.
+                        this.total(updateStudent);
+                        this.average(updateStudent);
+                        this.grade(updateStudent);
+
+                        // 기존 데이터를 새로운 데이터로 교체(set)합니다.
+                        studentlist.set(i, updateStudent);
+                        break; // 교체가 끝났으므로 루프를 종료합니다.
+                    }
+                }
+            } else {
+                System.out.println("\t수정할 학생 정보를 찾지 못했습니다. 학번을 확인해주세요.");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            disConnect();
+        }
     }
 
 
@@ -219,6 +271,7 @@ public class StudentDAO implements Student {
      */
     @Override
     public void delete(String deleteNum) {
+        conn = DBUtil.getConnection();
     }
 
 
@@ -244,6 +297,30 @@ public class StudentDAO implements Student {
      */
     @Override
     public void search(String searchNum) {
+        // studentlist 가 비어있으면 DB 에서 데이터를 가져옵니다.
+        if (studentlist.isEmpty()) {
+            connect();
+        }
+
+        boolean flag = false; // 학생을 찾았는지 확인하기 위한 플래그
+
+        for (StudentVO studentVO : studentlist) {
+            // 입력받은 학번과 일치하는 학생 찾기.
+            if (studentVO.getSno().equals(searchNum)) {
+                String str = "\t%-10s%-10s%-10s%-10s%-10s%-10s%-10s%-10s%-5s\n";
+                System.out.printf(str, "학번", "이름", "국어", "영어", "수학", "과학", "합계", "평균", "등급");
+                System.out.println("\t--------------------------------------------------------------------");
+
+                // 학생 정보 출력
+                System.out.println(studentVO.toString());
+                flag = true;
+                break;
+            }
+        }
+
+        if (!flag) {
+            System.out.println("\t" + searchNum + "학생 정보를 찾지 못함.");
+        }
     }
 
 

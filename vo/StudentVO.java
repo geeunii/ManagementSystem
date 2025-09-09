@@ -1,6 +1,10 @@
 package vo;
 
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.Objects;
 
 /**
@@ -8,6 +12,9 @@ import java.util.Objects;
  * 학생의 동등성을 비교합니다.
  */
 
+@Setter
+@Getter
+@AllArgsConstructor
 public class StudentVO extends PersonVO implements Comparable<StudentVO> {
     //학번
     private String sno;
@@ -61,7 +68,6 @@ public class StudentVO extends PersonVO implements Comparable<StudentVO> {
         return this.sno.compareTo(o.sno);
     }
 
-
     /**
      * 학생 정보를 문자열로 변환합니다.
      *
@@ -69,81 +75,9 @@ public class StudentVO extends PersonVO implements Comparable<StudentVO> {
      */
     @Override
     public String toString() {
-
         String str = "\t%-12s%-11s%-11d%-11d%-11d%-11d%-11d%-12.1f%-8s";
-        return String.format(str, sno, name, korean, english, math, science, total, average);
+        // 마지막에 'grade' 변수를 추가합니다.
+        return String.format(str, sno, name, korean, english, math, science, total, average, grade);
     }
 
-    public String getSno() {
-        return sno;
-    }
-
-    public void setSno(String sno) {
-        this.sno = sno;
-
-    }
-
-    public int getKorean() {
-        return korean;
-    }
-
-    public void setKorean(int korean) {
-        this.korean = korean;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getEnglish() {
-        return english;
-    }
-
-    public void setEnglish(int english) {
-        this.english = english;
-    }
-
-    public int getMath() {
-        return math;
-    }
-
-    public void setMath(int math) {
-        this.math = math;
-    }
-
-    public int getScience() {
-        return science;
-    }
-
-    public void setScience(int science) {
-        this.science = science;
-    }
-
-    public int getTotal() {
-        return total;
-    }
-
-    public void setTotal(int total) {
-        this.total = total;
-    }
-
-    public double getAverage() {
-        return average;
-    }
-
-    public void setAverage(double average) {
-        this.average = average;
-    }
-
-    public String getGrade() {
-        return grade;
-    }
-
-    public void setGrade(String grade) {
-        this.grade = grade;
-    }
 }
